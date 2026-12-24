@@ -398,6 +398,7 @@
     var answers = [];
     var uncertain = [];
     var allScores = [];
+    var cellPoints = [];
     var previewMarks = [];
 
     for (var q = 0; q < questionCount; q++) {
@@ -414,6 +415,9 @@
       var decision = decideQuestion(scores, strong, weak);
       answers.push(decision.answer);
       allScores.push(scores);
+      cellPoints.push(points.map(function (point) {
+        return { x: point.x / img.width, y: point.y / img.height };
+      }));
       if (!aligned || decision.uncertain) uncertain.push(q + 1);
       decision.chosen.forEach(function (option) {
         previewMarks.push({
@@ -487,6 +491,7 @@
       marksFound: alignment.marksFound,
       identityUncertain: identityUncertain,
       scores: allScores,
+      cellPoints: cellPoints,
       preview: canvas ? drawPreview(canvas, previewMarks) : ''
     };
   }
